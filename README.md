@@ -6,7 +6,7 @@
 
 **[secagent](https://github.com/RicardoMLu777/secagent)** — 把 nmap、httpx、sqlmap、ffuf 封成 MCP Server，让模型自己规划、调工具、出报告。
 
-**[netioc](https://github.com/RicardoMLu777/netioc)** — 从 pcap 里抠 IOC 的小工具，取 DNS 域名、HTTP Host/URI、TLS SNI 和外部 IP。纯标准库，没依赖。
+**[netioc](https://github.com/RicardoMLu777/netioc)** — 从 pcap 里抠 IOC 的小工具，取 DNS 域名、HTTP Host/URI、TLS SNI 和外部 IP。
 
 ## 在用的
 
