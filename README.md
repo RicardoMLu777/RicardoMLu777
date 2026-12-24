@@ -1,52 +1,32 @@
-# Hi, I'm Ricardo
+# 陈俊宇 / RicardoMLu777
 
-网络空间安全本科在读（2027 届）。方向在 **AI Agent × 安全工程** 的交叉点上：让 LLM 安全地驱动真实的攻击面工具，同时给这种自主性设计足够硬的约束边界。
+湘潭大学网络空间安全，2027 届。
 
-Undergraduate in cyber security, building security tooling around LLM agents — and spending most of my time on the part that keeps them from doing something stupid.
+平时写点和安全、AI Agent 有关的东西。仓库不多，但能跑的都尽量把测试和 CI 配齐了。
 
----
+## 在做的
 
-## 现在在做什么
+**[secagent](https://github.com/RicardoMLu777/secagent)** — 把 nmap、httpx、sqlmap、ffuf 封成 MCP Server，让模型自己规划、调工具、出报告。
 
-**[SecAgent](https://github.com/RicardoMLu777/secagent)** — 基于 MCP 的自主安全评估 Agent。Plan-and-Execute 规划 + 并行工具调用 + 分层记忆 + MITRE ATT&CK 映射，把 nmap / httpx / sqlmap / ffuf 封装成 MCP Server 交给模型调度。
+写着写着发现，花时间最多的其实不是扫描，是怎么管住它：哪些工具能直接跑，哪些要人点头，目标不在白名单里怎么办，解析出来的域名指向内网又怎么办。所以 `policy.py` 最后写得比扫描逻辑还长。
 
-重点不在「让模型会用工具」，而在于**怎么让它在不该动手的时候停下来**：工具分级、目标白名单、fail-closed 审批、全链路审计。项目里的 `policy.py` 比我写的任何扫描逻辑都长，这是刻意的。
+中途自己审自己，揪出两个洞——scope 白名单能被后缀域名绕过、nmap 的 target 以 `-` 开头会变成 nmap 自己的参数。都修了，补了测试，过程记在 CHANGELOG 里。
 
-**[netioc](https://github.com/RicardoMLu777/netioc)** — 零依赖的 pcap IOC 提取器。DNS 域名、HTTP Host/URI、TLS SNI、外部地址，纯标准库，可以直接嵌进应急响应脚本或 CI。
+**[netioc](https://github.com/RicardoMLu777/netioc)** — 从 pcap 里抠 IOC 的小工具，取 DNS 域名、HTTP Host/URI、TLS SNI 和外部 IP。纯标准库，没依赖。
 
-写它的原因是：想回答「这台机器连过谁」的时候，装 scapy 或 tshark 的代价太大。另外刻意把「跳过了什么包、为什么跳过」做成输出的一部分——安全工具最坏的失败模式是静默地什么都没报，让人误以为干净。
+起因是做流量分析的作业，装 scapy 或者 tshark 都太重。输出里会单独列出来跳过了多少个包、为什么跳过——不想让「没解析」看起来像「没问题」。
 
-**毕业设计** — 医疗编码（ICD-10 / DRG 3.0）映射系统的设计与实现，涉及数据分级、字段脱敏与操作审计。答辩后开源。
+毕业设计在做医疗编码（ICD-10 到 DRG）的映射系统，答辩之后开源。
 
-## 关注的方向
+## 在用的
 
-```
-AI Agent 安全     自主系统的权限边界、工具调用策略门控、prompt injection 防御
-应用安全          认证授权、输入校验、数据脱敏、审计可追溯
-威胁建模          真实攻击路径 → MITRE ATT&CK → 倒推防御缺口
-```
-
-## 技术栈
-
-**语言** Python · Java · SQL · JavaScript
-**安全** nmap · sqlmap · ffuf · httpx · Burp Suite · Wireshark
-**后端** Spring Boot · MyBatis-Plus · MySQL · Redis · MCP · OpenAI API
-**前端** Vue 3 · Element Plus · ECharts
-**工程** Git · GitHub Actions · pytest · Docker · Linux
-
-## 项目
-
-| 项目 | 说明 |
-|---|---|
-| [**secagent**](https://github.com/RicardoMLu777/secagent) | MCP-based autonomous security assessment agent. Explicit planning, parallel tool calls, tiered memory, MITRE ATT&CK mapping, policy-gated execution. |
-| [**netioc**](https://github.com/RicardoMLu777/netioc) | Zero-dependency IOC extraction from packet captures — DNS names, HTTP hosts/URIs, TLS SNI, external addresses. |
-| *毕业设计* | ICD-10 / DRG 3.0 编码映射原型系统（2027 公开） |
+Python 为主，后端写过 Java / Spring Boot。安全工具常用 Burp Suite、nmap、sqlmap、Wireshark。Rust 在学。
 
 ## 联系
 
-- Email：`822210782@qq.com`
-- 寻找 **2027 届安全岗实习 / 校招** 机会 —— 应用安全、安全研发、AI 安全方向
+- 邮箱：822210782@qq.com
+- 找 2027 届的实习或校招，应用安全、安全研发、AI 安全都可以
 
 ---
 
-<sub>我的项目只用于获得明确授权的目标。漏洞验证一律在本地靶场完成。</sub>
+仓库里的工具只在自己有权限的目标上用。
